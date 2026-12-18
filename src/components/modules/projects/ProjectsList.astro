@@ -41,20 +41,20 @@ const sortedTypes = [...technologiesByType.keys()].sort((a, b) => {
 });
 ---
 
-<div class="space-y-16">
+<div class="space-y-10">
   <Row className="justify-between">
     <Heading level={1}>Projects</Heading>
-    <Button id="projects-filter-toggle" variant={"secondary"} data-active="false">
+    <Button id="projects-filter-toggle" aria-expanded="false" aria-controls="projects-filter-panel" variant={"secondary"} data-active="false">
       <Icons.Filter /> Filter
     </Button>
   </Row>
   <div class="space-y-6">
     <div id="projects-filter-panel" class="space-y-4 hidden">
-      <Heading level={6}>Filter</Heading>
+      <Heading level={6}>Filter by technology</Heading>
       <Button id="projects-filter-reset" variant={"outline"} size={"sm"} className="text-sm hidden">
         All ({projects.length})
       </Button>
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
         {
           sortedTypes.map((type) => (
             <div class="space-y-2">
@@ -65,7 +65,7 @@ const sortedTypes = [...technologiesByType.keys()].sort((a, b) => {
                     type="button"
                     data-tech-filter={tech.id}
                     data-active="false"
-                    class="tech-filter-btn inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium border border-input bg-background hover:bg-accent hover:text-accent-foreground h-9 px-3"
+                    class="tech-filter-btn inline-flex items-center justify-center gap-2 max-w-full rounded-md text-sm font-medium border border-input bg-background hover:bg-accent hover:text-accent-foreground h-9 px-3"
                   >
                     {tech.data.icon && (
                       <img
@@ -87,7 +87,7 @@ const sortedTypes = [...technologiesByType.keys()].sort((a, b) => {
         }
       </div>
     </div>
-    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="projects-grid">
+    <div class="grid sm:grid-cols-2 gap-x-6 gap-y-10" id="projects-grid">
       {
         projects.map((project) => (
           <div data-tech={project.data.techStack.map((t) => t.id).join(",")}>
@@ -110,7 +110,7 @@ const sortedTypes = [...technologiesByType.keys()].sort((a, b) => {
   .tech-filter-btn[data-active="true"] {
     background-color: hsl(var(--secondary));
     color: hsl(var(--secondary-foreground));
-    border-color: transparent;
+    border-color: var(--link);
   }
   #projects-filter-toggle[data-active="false"] {
     background-color: transparent;
@@ -139,6 +139,7 @@ const sortedTypes = [...technologiesByType.keys()].sort((a, b) => {
     reset?.classList.toggle("hidden", selected.size === 0);
     techButtons.forEach((btn) => {
       btn.dataset.active = String(selected.has(btn.dataset.techFilter ?? ""));
+      btn.setAttribute("aria-pressed", btn.dataset.active);
     });
   }
 
@@ -159,6 +160,7 @@ const sortedTypes = [...technologiesByType.keys()].sort((a, b) => {
   toggle?.addEventListener("click", () => {
     const isOpen = toggle.dataset.active === "true";
     toggle.dataset.active = String(!isOpen);
+    toggle.setAttribute("aria-expanded", String(!isOpen));
     panel?.classList.toggle("hidden", isOpen);
   });
 </script>

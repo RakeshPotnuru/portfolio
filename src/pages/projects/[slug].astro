@@ -22,8 +22,12 @@ const image = project.data.images[0];
   ogType="article"
   mainClass="justify-center flex"
 >
-  <article class="flex flex-col gap-10 max-w-[816px]">
-    <ProjectHeader images={project.data.images} videoDemoUrl={project.data.videoDemoUrl} client:load />
-    <ProjectBody project={project} />
+  <article class="flex flex-col gap-8 min-w-0 w-full">
+    <a href="/projects" class="text-muted-foreground hover:text-primary">All projects</a>
+    <ProjectBody project={project}>
+      <div class="w-full px-8 sm:px-4 lg:px-0">
+        <ProjectHeader images={project.data.images} videoDemoUrl={project.data.videoDemoUrl} client:load />
+      </div>
+    </ProjectBody>
   </article>
 </Base>

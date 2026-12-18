@@ -1,6 +1,5 @@
 ---
 import type { CollectionEntry } from "astro:content";
-
 import { Heading } from "@/components/ui/heading";
 import { AspectRatio } from "@/components/ui/reusables/aspect-ratio";
 import { siteConfig } from "@/config/site";
@@ -14,26 +13,26 @@ interface Props {
 const { series } = Astro.props;
 ---
 
-<div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+<div class="grid sm:grid-cols-2 gap-x-6 gap-y-10">
   {
     series.map(({ id, data }) => (
       <a href={`${siteConfig.pages.series.link}/${id}`}>
-        <div class="rounded-xl border hover:opacity-80 h-full flex flex-col items-start">
+        <div class="group">
           <AspectRatio ratio={16 / 9} className="relative w-full">
             {data.cover && (
               <img
                 src={ctf(data.cover.url, { w: 800, h: 450, fit: "fill" })}
                 srcset={ctfSrcSet(data.cover.url, [400, 800, 1200], { ratio: 9 / 16, fit: "fill" })}
-                sizes="(max-width: 768px) 100vw, 33vw"
+                sizes="(max-width: 768px) 100vw, 420px"
                 alt={data.title}
                 loading="lazy"
                 decoding="async"
-                class="rounded-t-xl h-full w-full object-cover"
+                class="rounded-xl h-full w-full object-cover"
               />
             )}
           </AspectRatio>
-          <div class="space-y-2 p-4 items-start flex flex-col">
-            <Heading level={6}>{data.title}</Heading>
+          <div class="space-y-2 mt-4">
+            <Heading level={2} className="text-xl group-hover:text-primary">{data.title}</Heading>
             <p class="text-sm text-muted-foreground">
               {shortenText(data.description ?? "", 160)}
             </p>

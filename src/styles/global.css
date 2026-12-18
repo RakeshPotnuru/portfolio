@@ -5,36 +5,45 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --background: 0 0% 11%;
-  --foreground: 0 0% 98%;
-  --card: 0 0% 11%;
-  --card-foreground: 0 0% 98%;
-  --popover: 0 0% 11%;
-  --popover-foreground: 0 0% 98%;
-  --primary: 19.3 100% 50.6%;
-  --primary-foreground: 0 85.7% 97.3%;
-  --secondary: 0 0% 14.9%;
-  --secondary-foreground: 0 0% 98%;
-  --muted: 0 0% 14.9%;
-  --muted-foreground: 0 0% 63.9%;
-  --accent: 0 0% 14.9%;
-  --accent-foreground: 0 0% 98%;
-  --destructive: 0 62.8% 30.6%;
-  --destructive-foreground: 0 0% 98%;
-  --border: 0 0% 14.9%;
-  --input: 0 0% 14.9%;
-  --ring: 19.3 100% 50.6%;
+  --background: 60 9% 98%;
+  --foreground: 225 6% 13%;
+  --primary: 17 82% 41%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 60 5% 93%;
+  --muted-foreground: 231 3% 39%;
+  --border: 60 5% 89%;
+  --input: 240 3% 74%;
+  --destructive: 0 72% 42%;
   --radius: 0.75rem;
-  --chart-1: 207 65.7% 73.7%;
-  /* Normalized to space-separated HSL triplets (was "182deg, 42.6%, 60.4%" etc.) —
-     the comma+deg form is tolerated by hsl(var(--x)) but breaks hsl(var(--x) / <alpha>),
-     which Tailwind v4's @theme color pipeline and every /NN opacity modifier rely on. */
-  --chart-2: 182 42.6% 60.4%;
-  --chart-3: 183 27.7% 30.4%;
-  --chart-4: 207 23.4% 36.9%;
-  --chart-5: 39.8 74.5% 46.1%;
-  --chart-6: 226 100% 75.9%;
-  --chart-7: 48 100% 50%;
+}
+
+:root.dark {
+  color-scheme: dark;
+  --background: 240 2% 9%;
+  --foreground: 60 5% 96%;
+  --primary: 18 100% 70%;
+  --primary-foreground: 240 2% 9%;
+  --secondary: 240 4% 16%;
+  --muted-foreground: 240 5% 70%;
+  --border: 240 5% 21%;
+  --input: 240 4% 35%;
+  --destructive: 0 85% 72%;
+}
+
+:root {
+  --link: hsl(var(--primary));
+  --subtle: hsl(var(--muted-foreground));
+  --rule: hsl(var(--border));
+  --card: var(--background);
+  --popover: var(--background);
+  --card-foreground: var(--foreground);
+  --popover-foreground: var(--foreground);
+  --secondary-foreground: var(--foreground);
+  --muted: var(--secondary);
+  --accent: var(--secondary);
+  --accent-foreground: var(--foreground);
+  --destructive-foreground: var(--background);
+  --ring: var(--primary);
 }
 
 @theme inline {
@@ -57,14 +66,6 @@
   --color-border: hsl(var(--border));
   --color-input: hsl(var(--input));
   --color-ring: hsl(var(--ring));
-  --color-chart-1: hsl(var(--chart-1));
-  --color-chart-2: hsl(var(--chart-2));
-  --color-chart-3: hsl(var(--chart-3));
-  --color-chart-4: hsl(var(--chart-4));
-  --color-chart-5: hsl(var(--chart-5));
-  --color-chart-6: hsl(var(--chart-6));
-  --color-chart-7: hsl(var(--chart-7));
-
   --radius-lg: var(--radius);
   --radius-md: calc(var(--radius) - 2px);
   --radius-sm: calc(var(--radius) - 4px);
@@ -73,17 +74,22 @@
 }
 
 @layer base {
-  * {
-    @apply border-border scroll-smooth
-      [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar]:h-2
-      [&::-webkit-scrollbar-track]:shadow-[inset_0_0_6px_hsl(var(--primary))]
-      [&::-webkit-scrollbar-thumb]:rounded-md [&::-webkit-scrollbar-thumb]:bg-primary
-      [&::selection]:bg-primary [&::selection]:text-foreground;
+  * { @apply border-border; }
+  ::selection { @apply bg-primary text-primary-foreground; }
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
   }
   body {
     @apply bg-background text-foreground;
-    font-family: "Poppins", sans-serif;
+    font-family: "Instrument Sans Variable", sans-serif;
+    letter-spacing: -.015em;
+    overflow-wrap: anywhere;
   }
+  h1, h2, h3, h4 { letter-spacing: -.04em; text-wrap: balance; }
+  h1 { font-size: clamp(2.25rem, 5vw, 3.25rem); line-height: 1.12; font-weight: 620; }
+  h2 { font-size: clamp(24px, 3vw, 30px); line-height: 1.2; font-weight: 620; }
+  h3 { font-size: 22px; font-weight: 600; }
+  a { text-underline-offset: 4px; }
   button:not(:disabled),
   [role="button"]:not(:disabled) {
     cursor: pointer;
@@ -97,24 +103,12 @@
   }
 }
 
-.typing::after {
-  content: "|";
-  opacity: 1;
-  animation: blink 1s linear infinite;
-  @apply text-primary;
-}
-
-@keyframes blink {
-  0% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0;
-  }
-  100% {
-    opacity: 1;
-  }
-}
+.shell { width: min(860px, 89%); margin-inline: auto; }
+.reading-layout { width: min(1080px, 89%); }
+.archive-row { display: block; padding-block: 22px; border-bottom: 1px solid var(--rule); }
+.archive-row:hover strong { color: var(--link); }
+.archive-row strong { font-size: 1.125rem; font-weight: 600; letter-spacing: -.025em; }
+.archive-row p { color: var(--subtle); margin-top: 6px; max-width: 68ch; }
 
 iframe {
   @apply rounded-xl;
@@ -133,7 +127,10 @@ a {
    content. Apply this class directly to the element wrapping real
    rendered content (markdown Content, a rich-text set:html div) instead. */
 .prose-content {
-  @apply prose md:prose-lg lg:prose-xl prose-invert prose-img:rounded-xl prose-a:text-primary prose-pre:p-0;
+  width: 100%;
+  margin-block: 2rem;
+  line-height: 1.8;
+  @apply prose md:prose-lg dark:prose-invert prose-img:rounded-xl prose-a:text-primary prose-pre:p-0;
 }
 
 /* Shiki (build-time) code blocks replace react-syntax-highlighter's runtime

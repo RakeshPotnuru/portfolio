@@ -1,7 +1,6 @@
 ---
 import { getEntries } from "astro:content";
 import type { CollectionEntry } from "astro:content";
-
 import CommentBox from "@/components/common/CommentBox.astro";
 import DonationBox from "@/components/common/DonationBox.astro";
 import { Heading } from "@/components/ui/heading";
@@ -18,14 +17,14 @@ const recommended = post.data.recommendedPosts.length
   : [];
 ---
 
-<div class="space-y-16">
+<div class="space-y-10">
   <DonationBox />
   <CommentBox />
   {
     recommended.length > 0 && (
-      <div class="space-y-16">
+      <div class="space-y-10">
         <Heading level={3}>Recommended</Heading>
-        <div class="grid md:grid-cols-2 gap-6">
+        <div class="block">
           {recommended.map((p) => (
             <PostItem {...p.data} />
           ))}

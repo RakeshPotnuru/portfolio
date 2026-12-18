@@ -1,8 +1,10 @@
 ---
 import Base from "@/layouts/Base.astro";
-import Center from "@/components/ui/center";
 ---
 
-<Base title="Page Not Found">
-  <Center>404 | Page Not Found</Center>
+<Base title="Page not found" mainClass="space-y-5 py-24">
+  <p class="text-muted-foreground">404</p>
+  <h1>Page not found<span class="text-primary">.</span></h1>
+  <p>That link might be outdated. Try my <a class="underline" href="/projects">projects</a> or <a class="underline" href="/blog">writing</a>.</p>
+  <a href="/" class="inline-block text-primary">Back home</a>
 </Base>

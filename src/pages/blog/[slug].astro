@@ -25,9 +25,9 @@ const image = post.data.cover[0];
   pathname={`${siteConfig.pages.blog.link}/${post.id}`}
   canonicalUrl={post.data.canonical ?? undefined}
   ogType="article"
-  mainClass="justify-center flex gap-10"
+  mainClass="reading-layout justify-center flex gap-12"
 >
-  <article class="max-w-[816px]">
+  <article class="min-w-0 w-full max-w-[720px]">
     <PostHeader post={post} />
     <div class="prose-content">
       <Content />
@@ -35,7 +35,7 @@ const image = post.data.cover[0];
     <hr />
     <PostFooter post={post} />
   </article>
-  <div class="hidden lg:block">
+  <div class="hidden lg:block w-72 shrink-0">
     <PostSidebar headings={headings} referringSite={Astro.url.href} />
   </div>
   <CodeEnhancer />

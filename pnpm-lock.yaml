@@ -23,9 +23,9 @@ importers:
       '@contentful/rich-text-types':
         specifier: ^17.0.0
         version: 17.2.7
-      '@fontsource/poppins':
-        specifier: ^5.3.0
-        version: 5.3.0
+      '@fontsource-variable/instrument-sans':
+        specifier: ^5.3.1
+        version: 5.3.1
       '@hookform/resolvers':
         specifier: ^5.9.0
         version: 5.9.0(ajv@8.17.1)(react-hook-form@7.85.0(react@19.2.8))(zod@4.4.3)
@@ -583,8 +583,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@fontsource/poppins@5.3.0':
-    resolution: {integrity: sha512-cms1nM7U6SN8epIV1WMVOV8VsA645aSm3wHfzIQnkk188U341ThbJGSl2Sv54V29gnDbT2arMPfLzvVIIVCceQ==}
+  '@fontsource-variable/instrument-sans@5.3.1':
+    resolution: {integrity: sha512-wzGCv+XcXpLmEGHols6perKNHgP9yzf4Qvrr2Q7z10wb2SxAHmYJDsVzXSGhBrabKMalfFHBC0zOIL6MiGkK9A==}
 
   '@hookform/resolvers@5.9.0':
     resolution: {integrity: sha512-8sNo1IklGaONrsKzXjwZJNsPbccAXLXGX//G+VFEcQOviMtbvR8/fM6HWyA0qrjgpOYauwoodda53CQIWOZ7Ag==}
@@ -3688,7 +3688,7 @@ snapshots:
   '@esbuild/win32-x64@0.28.2':
     optional: true
 
-  '@fontsource/poppins@5.3.0': {}
+  '@fontsource-variable/instrument-sans@5.3.1': {}
 
   '@hookform/resolvers@5.9.0(ajv@8.17.1)(react-hook-form@7.85.0(react@19.2.8))(zod@4.4.3)':
     dependencies:

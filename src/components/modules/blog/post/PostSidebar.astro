@@ -1,6 +1,5 @@
 ---
 import type { MarkdownHeading } from "astro";
-
 import Subscribe from "@/components/common/subscribe";
 
 interface Props {
@@ -15,8 +14,8 @@ const { headings, referringSite } = Astro.props;
   <Subscribe utm_source={"portfolio"} utm_medium={"blog"} referring_site={referringSite} client:visible />
   {
     headings.length > 0 && (
-      <div class="border rounded-xl flex flex-col min-h-0 p-4 gap-4">
-        <h3 class="text-xl font-medium text-muted-foreground">Table of Contents</h3>
+      <div class="flex flex-col min-h-0 gap-3 mt-4 text-sm">
+        <h3 class="text-lg font-semibold">On this page</h3>
         <ol class="overflow-y-auto list-decimal list-inside space-y-2 marker:text-muted-foreground">
           {headings.map((h) => (
             <li style={{ marginLeft: `${(h.depth - 1) * 10}px` }} class="py-1 font-medium">

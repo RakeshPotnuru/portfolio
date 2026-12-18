@@ -8,7 +8,9 @@ import PastClients from "@/components/modules/home/PastClients.astro";
 import { Heading } from "@/components/ui/heading";
 import { siteConfig } from "@/config/site";
 
-const timeline = await getCollection("timeline");
+const timeline = (await getCollection("timeline")).sort((a, b) =>
+  (b.data.endDate ?? "9999").localeCompare(a.data.endDate ?? "9999") || b.data.startDate.localeCompare(a.data.startDate)
+);
 const clients = await getCollection("clients");
 ---
 
@@ -18,8 +20,8 @@ const clients = await getCollection("clients");
   pathname={siteConfig.pages.about.link}
   mainClass="space-y-16"
 >
-  <Heading level={1}>About Me</Heading>
+  <Heading level={1}>About me</Heading>
   <Intro />
-  <PastClients clients={clients} />
   <Timeline timeline={timeline} />
+  <PastClients clients={clients} />
 </Base>

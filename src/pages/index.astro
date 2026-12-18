@@ -1,32 +1,142 @@
 ---
 import { getCollection } from "astro:content";
-
+import { ArrowUpRight, Mail } from "lucide-react";
+import { FaGithub, FaLinkedin, FaXTwitter } from "react-icons/fa6";
 import Base from "@/layouts/Base.astro";
-import Hero from "@/components/modules/home/Hero.astro";
-import RecentProjects from "@/components/modules/home/RecentProjects.astro";
-import LatestBlogPosts from "@/components/modules/home/LatestBlogPosts.astro";
-import LatestSnippets from "@/components/modules/home/LatestSnippets.astro";
-import WhyHireMe from "@/components/modules/home/WhyHireMe.astro";
+import AlertPreview from "@/components/modules/home/AlertPreview.astro";
+import { siteConfig } from "@/config/site";
+import { ctf, ctfSrcSet } from "@/utils/images";
 
-const allProjects = await getCollection("projects");
-const allPosts = await getCollection("posts", ({ data }) => !!data.publishedAt);
-const allSnippets = await getCollection("snippets");
-
-const projects = allProjects
-  .sort((a, b) => new Date(b.data.launchedAt).getTime() - new Date(a.data.launchedAt).getTime())
-  .slice(0, 2);
-const posts = allPosts
-  .sort((a, b) => new Date(b.data.publishedAt!).getTime() - new Date(a.data.publishedAt!).getTime())
-  .slice(0, 2);
-const snippets = allSnippets
-  .sort((a, b) => new Date(b.data.createdAt).getTime() - new Date(a.data.createdAt).getTime())
+const { links } = siteConfig;
+const projects = await getCollection("projects");
+const selected = [
+  { slug: "yoohoo", name: "Yoohoo", description: "One inbox for app alerts. Only the important ones buzz your phone." },
+  { slug: "grove", name: "Grove", description: "A macOS app for sharing terminal sessions with your AI coding agent." },
+  { slug: "rowsend", name: "Rowsend", description: "A desktop app for sending marketing emails directly from your database." },
+];
+const roles = (await getCollection("timeline", ({ data }) => data.type === "Work Experience"))
+  .sort((a, b) => (b.data.endDate ?? "9999").localeCompare(a.data.endDate ?? "9999")
+    || b.data.startDate.localeCompare(a.data.startDate))
   .slice(0, 3);
+const current = roles.find(({ data }) => !data.endDate);
+const posts = (await getCollection("posts", ({ data }) => !!data.publishedAt))
+  .sort((a, b) => Number(b.data.isFeatured) - Number(a.data.isFeatured)
+    || b.data.publishedAt!.localeCompare(a.data.publishedAt!))
+  .slice(0, 3);
+const month = new Intl.DateTimeFormat("en", { month: "short", year: "numeric", timeZone: "UTC" });
+const date = (value: string) => month.format(new Date(value));
 ---
 
-<Base mainClass="space-y-20">
-  <Hero />
-  <RecentProjects projects={projects} />
-  <LatestBlogPosts posts={posts} />
-  <LatestSnippets snippets={snippets} />
-  <WhyHireMe />
+<Base mainClass="py-0" description="Rakesh Potnuru, a full-stack engineer building web, desktop and mobile products. Selected projects, experience and technical writing.">
+  <div class="intro">
+    <h1>Hey, I’m Rakesh<span>.</span></h1>
+    <p>I’m a full-stack engineer building products for the web, desktop, and mobile. I’ve worked on enterprise AI, financial infrastructure, and tools for creators.</p>
+    {current && <a class="current" href="/about">{current.data.title} at {current.data.company} <ArrowUpRight size={16} /></a>}
+    <div class="links">
+      <a href={links.github}><FaGithub /> GitHub</a>
+      <a href={links.twitter}><FaXTwitter aria-label="X" /></a>
+      <a href={links.linkedin}><FaLinkedin /> LinkedIn</a>
+      <a href={links.email}><Mail size={16} /> Email</a>
+      <a href="/resume.pdf">Résumé <ArrowUpRight size={15} /></a>
+    </div>
+  </div>
+
+  <section id="work">
+    <div class="heading">
+      <h2>Selected work</h2>
+      <a href="/projects">All projects <ArrowUpRight size={16} /></a>
+    </div>
+    <div class="projects">
+      {selected.map(({ slug, name, description }) => {
+        const project = projects.find(({ id }) => id === slug);
+        if (!project) return null;
+        const cover = project.data.images[0];
+        const href = "/projects/" + slug;
+        return (
+          <article class:list={{ featured: slug === "yoohoo" }}>
+            {slug === "yoohoo" ? <AlertPreview /> : cover && (
+              <a href={href} aria-label={name}>
+                <img src={ctf(cover.url, { w: 800 })} srcset={ctfSrcSet(cover.url, [400, 800, 1200], { q: 80 })}
+                  sizes="(max-width: 640px) 90vw, 420px" width={cover.width ?? undefined}
+                  height={cover.height ?? undefined} alt="" loading="lazy" />
+              </a>
+            )}
+            <div class="caption">
+              <h3><a href={href}>{name}</a></h3>
+              <a href={project.data.url} aria-label={'Visit ' + name}>Visit <ArrowUpRight size={15} /></a>
+            </div>
+            <p>{description}</p>
+          </article>
+        );
+      })}
+    </div>
+  </section>
+
+  <section>
+    <div class="heading">
+      <h2>Experience</h2>
+      <a href="/about">Full experience <ArrowUpRight size={16} /></a>
+    </div>
+    {roles.map(({ data }) => (
+      <div class="line">
+        {data.logo && <img width="36" height="36" loading="lazy" src={ctf(data.logo.url, { w: 80 })} alt="" />}
+        <div><strong>{data.company}</strong> <span>{data.title}</span></div>
+        <small>{date(data.startDate)} – {data.endDate ? date(data.endDate) : "Present"}</small>
+      </div>
+    ))}
+  </section>
+
+  <section id="writing">
+    <div class="heading">
+      <h2>Writing</h2>
+      <a href="/blog">All posts <ArrowUpRight size={16} /></a>
+    </div>
+    {posts.map(({ id, data }) => (
+      <a class="line" href={'/blog/' + id}>
+        <strong>{data.title}</strong>
+        <time datetime={data.publishedAt!}>{date(data.publishedAt!)}</time>
+      </a>
+    ))}
+    <div class="links"><a href="/blog/series">Series</a><a href="/snippets">Code snippets</a><a href="/rss.xml">RSS</a></div>
+  </section>
+
 </Base>
+
+<style>
+  .links, .heading, .caption, .line, a { display: flex; align-items: center; }
+  .heading, .caption { justify-content: space-between; }
+  .links { font-size: 15px; font-weight: 550; }
+  a { gap: 6px; }
+  .intro { padding-block: clamp(42px, 7vw, 88px) 6px; }
+  h1, h2, h3 { line-height: 1.15; font-weight: 620; letter-spacing: -.04em; }
+  h1 { font-size: clamp(40px, 6vw, 64px); letter-spacing: -.055em; }
+  h1 span { color: var(--link); }
+  p, .heading a, .caption > a, .line span, small, time { color: var(--subtle); }
+  .intro p { margin-top: 18px; max-width: 640px; font-size: clamp(18px, 2.2vw, 22px); line-height: 1.55; text-wrap: pretty; }
+  .current { width: fit-content; margin-top: 16px; font-weight: 550; }
+  .links { margin-top: 24px; flex-wrap: wrap; gap: 16px 22px; }
+  section { margin-top: clamp(58px, 8vw, 90px); scroll-margin-top: 24px; }
+  h2 { font-size: clamp(24px, 3vw, 30px); }
+  .heading { margin-bottom: 24px; }
+  .heading a, .caption > a { font-weight: 550; font-size: 15px; }
+  .projects { display: grid; grid-template-columns: 1fr 1fr; gap: 38px 24px; }
+  .featured { grid-column: 1 / -1; }
+  article img { width: 100%; border-radius: 16px; }
+  .caption { margin: 18px 0 6px; }
+  h3 { font-size: 22px; }
+  article p { line-height: 1.55; text-wrap: pretty; }
+  .line { padding-block: 18px; gap: 14px; border-bottom: 1px solid var(--rule); }
+  .line img { border-radius: 9px; }
+  .line span { margin-left: 10px; }
+  strong { font-weight: 600; }
+  small, time { margin-left: auto; font-size: 14px; white-space: nowrap; }
+  a:hover { color: var(--link); text-decoration: underline; text-underline-offset: 4px; }
+  @media (max-width: 640px) {
+    .links { font-size: 14px; column-gap: 15px; }
+    .projects { grid-template-columns: 1fr; }
+    .line { flex-wrap: wrap; gap: 6px 12px; }
+    .line span { display: block; margin: 0; font-size: 14px; }
+    small, time { width: 100%; font-size: 13px; }
+    .line img ~ small { padding-left: 48px; }
+  }
+</style>

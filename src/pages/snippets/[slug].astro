@@ -24,7 +24,8 @@ const { Content } = await render(snippet);
   ogType="article"
   mainClass="justify-center flex"
 >
-  <article class="max-w-[816px]">
+  <article class="min-w-0 w-full max-w-[720px]">
+    <a href="/snippets" class="inline-block mb-5 text-muted-foreground hover:text-primary">All snippets</a>
     <Heading level={1} className="text-foreground leading-tight">
       {snippet.data.title}
     </Heading>

@@ -11,7 +11,9 @@ import { Button } from "@/components/ui/reusables/button";
 <Button
   id="scroll-to-top"
   size={"icon"}
-  className="!rounded-full fixed bottom-4 right-4 !bg-chart-2 !text-background !shadow-md !shadow-chart-2 hover:!bg-chart-2 hover:!opacity-90 z-50"
+  aria-label="Back to top"
+  variant="outline"
+  className="fixed bottom-4 right-4 z-50"
   style={{ display: "none" }}
 >
   <Icons.Up />
@@ -25,7 +27,7 @@ import { Button } from "@/components/ui/reusables/button";
   };
 
   button?.addEventListener("click", () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({ top: 0 });
   });
 
   window.addEventListener("scroll", toggleVisibility);

@@ -13,11 +13,11 @@ const series = await getCollection("series");
   title={siteConfig.pages.series.title}
   description={siteConfig.pages.series.description}
   pathname={siteConfig.pages.series.link}
-  mainClass="space-y-16"
+  mainClass="space-y-8"
 >
-  <Heading level={1}>Blog</Heading>
+  <Heading level={1}>Series</Heading>
   <div class="space-y-8">
-    <Heading level={3}>Series</Heading>
+    <a href="/blog" class="text-muted-foreground hover:text-primary">All writing</a>
     <SeriesList series={series} />
   </div>
 </Base>

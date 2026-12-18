@@ -1,16 +1,12 @@
 ---
-import "@fontsource/poppins";
-import "@fontsource/poppins/500.css";
-import "@fontsource/poppins/600.css";
-import "@fontsource/poppins/700.css";
+import "@fontsource-variable/instrument-sans/index.css";
 import "@/styles/global.css";
 
 import Seo from "@/components/common/Seo.astro";
 import Nav from "@/components/common/Nav.astro";
 import ScrollToTop from "@/components/common/ScrollToTop.astro";
-import Cta from "@/components/common/Cta.astro";
 import Footer from "@/components/common/Footer.astro";
-import BreakpointViewer from "@/components/common/BreakpointViewer.astro";
+
 import { Toaster } from "@/components/ui/reusables/sonner";
 import { siteMetadata } from "@/config/site";
 import { cn } from "@/utils/cn";
@@ -49,6 +45,11 @@ const gaId = import.meta.env.GA_MEASUREMENT_ID;
     <link rel="icon" href="/favicon-32x32.png" type="image/png" />
     <link rel="manifest" href="/manifest.webmanifest" crossorigin="anonymous" />
     <link rel="alternate" type="application/rss+xml" title={siteMetadata.title} href="/rss.xml" />
+    <script is:inline>
+      const root = document.documentElement;
+      try { root.dataset.theme = localStorage.getItem("theme") || ""; } catch {}
+      root.classList.toggle("dark", root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches);
+    </script>
     <Seo
       title={title}
       description={description}
@@ -90,13 +91,11 @@ const gaId = import.meta.env.GA_MEASUREMENT_ID;
   </head>
   <body>
     <Nav />
-    <ScrollToTop />
-    <main class={cn("min-h-dvh antialiased px-[10%] py-8", mainClass)}>
+    <main class={cn("shell antialiased py-10", mainClass)}>
       <slot />
     </main>
-    <Cta />
     <Footer />
+    <ScrollToTop />
     <Toaster client:load />
-    {import.meta.env.DEV && <BreakpointViewer />}
   </body>
 </html>

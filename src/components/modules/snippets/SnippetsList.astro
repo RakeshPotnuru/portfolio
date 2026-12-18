@@ -1,8 +1,6 @@
 ---
 import type { CollectionEntry } from "astro:content";
 
-import { Icons } from "@/assets/icons";
-import { Heading } from "@/components/ui/heading";
 import { Input } from "@/components/ui/reusables/input";
 
 import SnippetItem from "./SnippetItem.astro";
@@ -14,13 +12,10 @@ interface Props {
 const { snippets } = Astro.props;
 ---
 
-<div class="space-y-16">
-  <Heading level={1}>Snippets</Heading>
-  <div class="relative">
-    <Icons.Search className="absolute top-3 right-3 text-muted-foreground" />
-    <Input id="snippet-search" placeholder="Search snippets..." />
-  </div>
-  <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="snippets-grid">
+<div class="space-y-8">
+  <h1>Code snippets</h1>
+  <Input id="snippet-search" type="search" aria-label="Search snippets" placeholder="Search snippets..." />
+  <div id="snippets-grid">
     {
       snippets.map((snippet) => (
         <div data-search={`${snippet.data.title} ${snippet.data.description ?? ""}`.toLowerCase()}>
@@ -28,8 +23,13 @@ const { snippets } = Astro.props;
         </div>
       ))
     }
+    <p class="empty text-muted-foreground" role="status">No matching snippets. Try another search.</p>
   </div>
 </div>
+
+<style>
+  [data-search]:not([hidden]) ~ .empty { display: none; }
+</style>
 
 <script>
   const input = document.getElementById("snippet-search") as HTMLInputElement | null;

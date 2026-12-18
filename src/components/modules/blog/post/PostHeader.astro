@@ -1,13 +1,8 @@
 ---
 import { format, parseISO } from "date-fns";
 import { readingTime } from "reading-time-estimator";
-import { Image } from "astro:assets";
 import type { CollectionEntry } from "astro:content";
 
-import avatar from "@/images/avatar.png";
-import Col from "@/components/ui/col";
-import { Heading } from "@/components/ui/heading";
-import Row from "@/components/ui/row";
 import { siteConfig } from "@/config/site";
 import { cld, cldSrcSet } from "@/utils/images";
 
@@ -23,7 +18,15 @@ const wasUpdated =
   publishedAt && new Date(updatedAt).toDateString() !== new Date(publishedAt).toDateString();
 ---
 
-<Col className="space-y-8 items-start">
+<header class="space-y-6">
+  <a href="/blog" class="text-muted-foreground hover:text-primary">All writing</a>
+  <h1 class="mt-5">{title}</h1>
+  <div class="flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted-foreground">
+    <a href="/about">{siteConfig.author}</a>
+    {publishedAt && <time datetime={publishedAt}>{format(parseISO(publishedAt), "MMM d, yyyy")}</time>}
+    <span>{readTime.text}</span>
+    {wasUpdated && <time datetime={updatedAt}>Updated {format(parseISO(updatedAt), "MMM d, yyyy")}</time>}
+  </div>
   {
     image && (
       <img
@@ -35,35 +38,4 @@ const wasUpdated =
       />
     )
   }
-  <Row className="gap-4">
-    <Image
-      src={avatar}
-      alt="Rakesh Potnuru"
-      width={50}
-      height={50}
-      densities={[1, 2, 3]}
-      class="rounded-full bg-primary/90"
-    />
-    <Col className="items-start">
-      <span>
-        <span class="text-sm italic">written by</span> {siteConfig.author}
-      </span>
-      <span class="text-muted-foreground text-sm">
-        {
-          publishedAt && (
-            <time datetime={publishedAt}>{format(parseISO(publishedAt), "MMM d, yyyy")} ・ </time>
-          )
-        }
-        {readTime.text}
-        {
-          wasUpdated && (
-            <time datetime={updatedAt}> ・ Updated {format(parseISO(updatedAt), "MMM d, yyyy")}</time>
-          )
-        }
-      </span>
-    </Col>
-  </Row>
-  <Heading level={1} className="text-foreground leading-tight">
-    {title}
-  </Heading>
-</Col>
+</header>

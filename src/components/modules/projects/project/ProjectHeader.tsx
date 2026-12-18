@@ -1,7 +1,6 @@
 import Autoplay from "embla-carousel-autoplay";
 import { useEffect, useState } from "react";
 import ReactPlayer from "react-player";
-
 import Center from "@/components/ui/center";
 import { AspectRatio } from "@/components/ui/reusables/aspect-ratio";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/reusables/carousel";
@@ -71,12 +70,12 @@ export default function ProjectHeader({ images, videoDemoUrl }: Props) {
         {images.map((img, i) => (
           <CarouselItem key={img.url}>
             <img
-              src={ctf(img.url, { w: 900, h: 600, fit: "fill" })}
-              srcSet={ctfSrcSet(img.url, [450, 900, 1350], { ratio: 2 / 3, fit: "fill" })}
+              src={ctf(img.url, { w: 900, q: 80 })}
+              srcSet={ctfSrcSet(img.url, [450, 900, 1350], { q: 80 })}
               sizes="(max-width: 768px) 100vw, 900px"
               alt={`${i + 1}`}
               loading={i === 0 ? "eager" : "lazy"}
-              className="rounded-xl aspect-[3/2] w-full object-cover"
+              className="rounded-xl aspect-[3/2] w-full object-contain bg-muted"
             />
           </CarouselItem>
         ))}

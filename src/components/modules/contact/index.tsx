@@ -5,7 +5,6 @@ import { toast } from "sonner";
 import { z } from "zod";
 
 import { Icons } from "@/assets/icons";
-import Col from "@/components/ui/col";
 import { Button } from "@/components/ui/reusables/button";
 import {
   Form,
@@ -17,7 +16,7 @@ import {
 } from "@/components/ui/reusables/form";
 import { Input } from "@/components/ui/reusables/input";
 import { Textarea } from "@/components/ui/reusables/textarea";
-import Row from "@/components/ui/row";
+
 import { siteConfig } from "@/config/site";
 
 const formSchema = z.object({
@@ -105,11 +104,11 @@ export default function Contact() {
   const isDisabled = form.formState.isSubmitting || isLoading;
 
   return (
-    <Row className="gap-10 flex-col lg:flex-row">
+    <div className="space-y-8">
       <Form {...form}>
         <form
           onSubmit={form.handleSubmit(onSubmit)}
-          className="space-y-6 w-full lg:basis-1/2"
+          className="space-y-6 w-full"
         >
           <FormField
             control={form.control}
@@ -168,41 +167,11 @@ export default function Contact() {
           </Button>
         </form>
       </Form>
-      <Col className="basis-1/2 space-y-4">
-        <span className="text-5xl">Or</span>
-        <Row className="gap-2 flex-col md:flex-row">
-          Message me on{" "}
-          <a href={siteConfig.links.twitter} target="_blank" rel="noreferrer">
-            <Button
-              variant={"secondary"}
-              size={"sm"}
-              className="px-1 h-6 text-base rounded-sm font-normal"
-            >
-              <Icons.Twitter /> Twitter
-            </Button>
-          </a>{" "}
-          or{" "}
-          <a href={siteConfig.links.linkedin} target="_blank" rel="noreferrer">
-            <Button
-              variant={"secondary"}
-              size={"sm"}
-              className="px-1 h-6 text-base rounded-sm font-normal"
-            >
-              <Icons.LinkedIn /> LinkedIn
-            </Button>
-          </a>
-          or{" "}
-          <a href={siteConfig.links.email} target="_blank" rel="noreferrer">
-            <Button
-              variant={"secondary"}
-              size={"sm"}
-              className="px-1 h-6 text-base rounded-sm font-normal"
-            >
-              <Icons.Email /> Email
-            </Button>
-          </a>
-        </Row>
-      </Col>
-    </Row>
+      <p className="text-muted-foreground">
+        You can also reach me by <a className="underline" href={siteConfig.links.email}>email</a>, on{" "}
+        <a className="underline" href={siteConfig.links.twitter}>X</a> or{" "}
+        <a className="underline" href={siteConfig.links.linkedin}>LinkedIn</a>.
+      </p>
+    </div>
   );
 }

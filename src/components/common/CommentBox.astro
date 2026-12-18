@@ -4,8 +4,7 @@ import { Heading } from "@/components/ui/heading";
 
 <Heading level={3}>Comments</Heading>
 <div>
-  <script
-    src="https://giscus.app/client.js"
+  <script is:inline
     data-repo="itsrakeshhq/blog-comments"
     data-repo-id="R_kgDOHjIGkg"
     data-category="Comments"
@@ -15,8 +14,15 @@ import { Heading } from "@/components/ui/heading";
     data-reactions-enabled="1"
     data-emit-metadata="0"
     data-input-position="top"
-    data-theme="noborder_dark"
     data-lang="en"
-    crossorigin="anonymous"
-    async></script>
+  >
+    {
+      const client = document.createElement("script");
+      Object.assign(client.dataset, document.currentScript.dataset);
+      client.dataset.theme = document.documentElement.classList.contains("dark") ? "dark" : "light";
+      client.crossOrigin = "anonymous";
+      client.src = "https://giscus.app/client.js";
+      document.currentScript.after(client);
+    }
+  </script>
 </div>

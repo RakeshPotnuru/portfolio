@@ -1,8 +1,8 @@
 ---
 import type { CollectionEntry } from "astro:content";
 
-import { Heading } from "@/components/ui/heading";
-import { Badge } from "@/components/ui/reusables/badge";
+import { format, parseISO } from "date-fns";
+
 import { ctf } from "@/utils/images";
 import { renderRichText } from "@/utils/rich-text";
 
@@ -23,47 +23,31 @@ const orderedGroups = [...groups.entries()].sort(
 );
 ---
 
-{
-  orderedGroups.map(([type, entries]) => (
-    <div class="space-y-8">
-      <Heading level={3}>{type}</Heading>
-      <ol class="relative border-s">
-        {entries.map(({ data }) => (
-          <li class="mb-10 ms-12">
-            <span class="absolute flex items-center justify-center rounded-full -start-8">
-              {data.logo && (
-                <img
-                  src={ctf(data.logo.url, { w: 64, h: 64, fit: "fill" })}
-                  alt={data.company}
-                  width="64"
-                  height="64"
-                  loading="lazy"
-                  decoding="async"
-                  class="rounded-full w-16 h-16 bg-background border object-cover"
-                />
-              )}
-            </span>
-            <p class="block mb-2 text-sm font-normal leading-none text-muted-foreground">
-              <time datetime={data.startDate}>{data.startDate}</time> -{" "}
-              {data.endDate ? <time datetime={data.endDate}>{data.endDate}</time> : "Present"}
-            </p>
-            <Heading level={4} className="mb-1">
-              {data.title}
-            </Heading>
-            <div class="flex flex-row items-center">
-              <p>{data.company}</p>
-              {data.tag && (
-                <Badge variant={"secondary"} className="ml-2">
-                  {data.tag}
-                </Badge>
-              )}
+{orderedGroups.map(([type, entries]) => (
+  <section>
+    <h2>{type}</h2>
+    <ol class="mt-3 divide-y">
+      {entries.map(({data}) => (
+        <li class="flex items-start gap-4 py-7">
+          {data.logo && <img src={ctf(data.logo.url, { w: 96 })} alt="" loading="lazy"
+            class="size-10 rounded-xl object-contain shrink-0" />}
+          <div class="min-w-0 flex-1">
+            <div class="flex flex-wrap justify-between items-baseline gap-1">
+              <h3 class="text-xl">{data.company}</h3>
+              <span class="text-sm text-muted-foreground">
+                {format(parseISO(data.startDate), "MMM yyyy")} – {data.endDate ? format(parseISO(data.endDate), "MMM yyyy") : "Present"}
+              </span>
             </div>
+            <p>{data.title}{data.tag && <span class="text-muted-foreground"> · {data.tag}</span>}</p>
             {data.description && (
-              <div class="space-y-2 whitespace-pre-wrap" set:html={renderRichText(data.description)} />
+              <details class="mt-3">
+                <summary class="text-sm text-primary cursor-pointer">Details</summary>
+                <div class="mt-3 leading-relaxed space-y-3 text-muted-foreground whitespace-pre-wrap" set:html={renderRichText(data.description)} />
+              </details>
             )}
-          </li>
-        ))}
-      </ol>
-    </div>
-  ))
-}
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+))}

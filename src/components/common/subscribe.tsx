@@ -87,7 +87,7 @@ export default function Subscribe({
 
   return (
     <Col className="space-y-2 border rounded-lg p-4">
-      <Heading level={6}>Stay in touch 👇</Heading>
+      <Heading level={6}>Get new posts by email</Heading>
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)} className="flex flex-row">
           <FormField

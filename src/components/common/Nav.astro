@@ -1,93 +1,60 @@
 ---
 import { Image } from "astro:assets";
-import { Menu } from "lucide-react";
+import { Moon, Sun } from "lucide-react";
+import avatar from "@/images/avatar.png";
 
-import icon from "@/images/icon.png";
-import { siteConfig } from "@/config/site";
-import { cn } from "@/utils/cn";
-import { Button } from "@/components/ui/reusables/button";
-import Row from "@/components/ui/row";
-
-const pathname = Astro.url.pathname;
-const navItems = Object.values(siteConfig.pages).filter(
-  (item) => item !== siteConfig.pages.series
-);
-
-const isActive = (link: string) =>
-  pathname.startsWith(link) && (link !== "/" || pathname === "/");
+const home = Astro.url.pathname === "/";
 ---
-
-{
-  !siteConfig.hideBanner && (
-    <header
-      role="banner"
-      class="p-2 bg-[linear-gradient(_43deg,#4158d0_0%,#c850c0_46%,#ffcc70_100%_)] text-white text-center"
-    >
-      <a href={siteConfig.links.email} class="underline">
-        Hire Me
-      </a>{" "}
-      (Open to full-time)
-    </header>
-  )
-}
-<nav role="navigation" class="relative flex justify-between items-center py-8 px-[7%]">
-  <a href="/">
-    <Image
-      src={icon}
-      alt="itsrakesh logo"
-      width={60}
-      height={60}
-      class="hover:animate-spin rounded-full cursor-pointer"
-    />
+<header class="shell">
+  <a class="identity" href="/" aria-label="Rakesh Potnuru home">
+    <Image src={avatar} width={88} height={88} alt="" loading="eager" />
+    <span>Rakesh Potnuru</span>
   </a>
+  <nav aria-label="Main">
+    <a href={home ? "#work" : "/projects"}>Work</a>
+    <a href={home ? "#writing" : "/blog"}>Writing</a>
+    <a href="/about">About</a>
+    <button id="theme" aria-label="Toggle dark mode" hidden>
+      <Moon size={18} /><Sun size={18} />
+    </button>
+  </nav>
+</header>
 
-  <Row className="hidden md:flex gap-2">
-    {
-      navItems.map((item) => (
-        <a href={item.link}>
-          <Button
-            variant={"ghost"}
-            className={cn("font-semibold text-md", {
-              "text-primary": isActive(item.link),
-            })}
-          >
-            {item.title}
-          </Button>
-        </a>
-      ))
-    }
-  </Row>
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>("#theme")!;
+  const root = document.documentElement;
+  const system = matchMedia("(prefers-color-scheme: dark)");
+  function updateTheme() {
+    const dark = root.dataset.theme ? root.dataset.theme === "dark" : system.matches;
+    root.classList.toggle("dark", dark);
+    toggle.setAttribute("aria-pressed", String(dark));
+    document.querySelector<HTMLIFrameElement>(".giscus-frame")?.contentWindow?.postMessage(
+      { giscus: { setConfig: { theme: dark ? "dark" : "light" } } }, "https://giscus.app"
+    );
+  }
+  toggle.hidden = false;
+  updateTheme();
+  system.addEventListener("change", updateTheme);
+  toggle.onclick = () => {
+    root.dataset.theme = root.classList.contains("dark") ? "light" : "dark";
+    updateTheme();
+    try { localStorage.setItem("theme", root.dataset.theme); } catch {}
+  };
+</script>
 
-  <!-- Zero-JS mobile menu: <details>/<summary> instead of a Radix
-       DropdownMenu island (was a client:media React island through Phase 4-6;
-       this was the one component Phase 7 was left to reconsider). The only
-       real behavior difference from Radix is that clicking outside the menu
-       doesn't auto-close it — only clicking the trigger again does, which is
-       a common and accepted pattern for <details>-based menus and was judged
-       an acceptable trade for shipping zero JS on every page instead of a
-       React chunk (@radix-ui/react-dropdown-menu is no longer a dependency
-       of anything). -->
-  <details class="relative md:hidden [&_summary::-webkit-details-marker]:hidden">
-    <summary
-      class="list-none cursor-pointer inline-flex h-10 w-10 items-center justify-center rounded-md hover:bg-accent hover:text-accent-foreground [&_svg]:pointer-events-none"
-    >
-      <Menu />
-      <span class="sr-only">Toggle menu</span>
-    </summary>
-    <div class="absolute right-0 z-50 mt-2 w-48 rounded-md border bg-popover p-1 text-popover-foreground shadow-md">
-      {
-        navItems.map((item) => (
-          <a
-            href={item.link}
-            class={cn(
-              "flex w-full items-center rounded-sm px-2 py-1.5 text-sm font-semibold hover:bg-accent hover:text-accent-foreground",
-              { "text-primary": pathname === item.link }
-            )}
-          >
-            {item.title}
-          </a>
-        ))
-      }
-    </div>
-  </details>
-</nav>
+<style>
+  header, nav, .identity { display: flex; align-items: center; }
+  header { justify-content: space-between; padding-block: 32px; }
+  nav { gap: 24px; font-size: 15px; font-weight: 550; }
+  a:hover { color: var(--link); }
+  .identity { font-weight: 650; gap: 12px; font-size: 17px; }
+  .identity img { width: 42px; height: 42px; background: #f4e7db; border-radius: 50%; }
+  #theme { padding: 8px; margin: -8px; }
+  #theme[aria-pressed="true"] :global(svg:first-child),
+  #theme[aria-pressed="false"] :global(svg:last-child) { display: none; }
+  @media (max-width: 640px) {
+    header { padding-block: 22px; }
+    .identity span { display: none; }
+    nav { gap: 18px; }
+  }
+</style>

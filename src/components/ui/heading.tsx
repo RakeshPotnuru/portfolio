@@ -16,7 +16,7 @@ export function Heading({
     case 1: {
       return (
         <h1
-          className={cn("text-5xl font-medium text-chart-6", className)}
+          className={cn("text-foreground", className)}
           {...props}
         >
           {children}
@@ -26,7 +26,7 @@ export function Heading({
     case 2: {
       return (
         <h2
-          className={cn("text-4xl text-chart-2 font-medium", className)}
+          className={cn("text-foreground", className)}
           {...props}
         >
           {children}
@@ -36,7 +36,7 @@ export function Heading({
     case 3: {
       return (
         <h3
-          className={cn("text-3xl font-medium text-chart-5", className)}
+          className={cn("text-foreground", className)}
           {...props}
         >
           {children}
@@ -45,7 +45,7 @@ export function Heading({
     }
     case 4: {
       return (
-        <h4 className={cn("text-2xl font-medium", className)} {...props}>
+        <h4 className={cn("text-xl font-semibold", className)} {...props}>
           {children}
         </h4>
       );
